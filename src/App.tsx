@@ -4,7 +4,7 @@ import {
   ACHIEVEMENTS, BANK, addDays, applyFreeze, byCategory, computeStreak, dailySet, dayNumber, difficultyFor,
   load, localDay, save, scoreFor, shareText, unlockAchievements, type DayRecord, type Result, type State,
 } from './lib/core';
-import { CONFIG, enableAds, enableAnalytics, naturalBreak, rewardedHint, track } from './lib/services';
+import { CONFIG, enableAds, enableAnalytics, inAndroidApp, naturalBreak, rewardedHint, track } from './lib/services';
 
 /* ---------------- routing (hash: works offline and on any static host) ---------------- */
 const ROUTES = ['', 'daily', 'practice', 'timed', 'stats', 'settings', 'about', 'privacy', 'terms', 'contact'] as const;
@@ -99,7 +99,7 @@ function PuzzleView({ puzzle, onDone, showTimer = true, compact = false }: { puz
         <div className="row">
           {hint ? <p className="hint">💡 {puzzle.hint}</p> : (
             <button className="ghost" onClick={() => rewardedHint(() => { setHint(true); track('hint', { category: puzzle.category }); })}>
-              💡 Show a hint <small>(−30 pts)</small>
+              {inAndroidApp() ? <>▶ Watch a short ad for a hint <small>(−30 pts)</small></> : <>💡 Show a hint <small>(−30 pts)</small></>}
             </button>
           )}
         </div>
@@ -499,6 +499,7 @@ function Privacy() {
       <p>If you switch on “Share anonymous usage stats”, we use a cookieless analytics service (Plausible Analytics) to count page views and game events (for example “daily set completed”). It does not use cookies, does not track you across sites and does not store your IP address.</p>
       <h2>Advertising</h2>
       <p>The free version may in future show ads from Google AdSense at natural breaks (for example after you finish the daily set) or when you choose to watch one for a hint. If ads are enabled, Google may use cookies or device identifiers to serve and measure ads; where the law requires it, we ask for your consent first. You can learn more at policies.google.com/technologies/ads.</p>
+      <p>In the Android app, ads are served by Google AdMob: one full-screen ad after you finish the daily set, and an optional short video if you choose to watch one for a hint. Google may use your device's advertising ID to serve and measure ads. On first launch, players in regions that require it are asked for consent, and you can change this at any time in your phone's Google settings.</p>
       <h2>Contact</h2>
       <p>Email {CONFIG.feedbackEmail}. If you email us we use your address only to reply.</p>
       <h2>Children</h2>

@@ -50,14 +50,30 @@ export function enableAds() {
 }
 export const adsReady = () => adsLoaded;
 
+/* ---------- Android app: native AdMob bridge (window.WonderfolioAds, set by the app) ---------- */
+type NativeAds = { available: () => boolean; showInterstitial: () => void; showRewarded: () => void };
+const nativeAds = (): NativeAds | undefined => (window as unknown as { WonderfolioAds?: NativeAds }).WonderfolioAds;
+export const inAndroidApp = () => !!nativeAds();
+
 /** Interstitial only at a natural break (after finishing the daily set) — never mid-puzzle. */
 export function naturalBreak(name: string) {
+  const n = nativeAds();
+  if (n) { try { if (n.available()) n.showInterstitial(); } catch { /* no ad */ } return; }
   if (!adsLoaded) return;
   (window as unknown as { adBreak: AdBreak }).adBreak({ type: 'next', name });
 }
 
 /** Optional rewarded ad for an extra hint. Hints are always free when ads are off. */
 export function rewardedHint(onReward: () => void) {
+  const n = nativeAds();
+  if (n) {
+    try {
+      if (!n.available()) { onReward(); return; }
+      (window as unknown as { __wfReward?: () => void }).__wfReward = () => { onReward(); (window as unknown as { __wfReward?: () => void }).__wfReward = undefined; };
+      n.showRewarded();
+    } catch { onReward(); }
+    return;
+  }
   if (!adsLoaded) { onReward(); return; }
   (window as unknown as { adBreak: AdBreak }).adBreak({
     type: 'reward', name: 'hint',
