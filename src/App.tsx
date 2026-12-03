@@ -464,7 +464,7 @@ function Contact() {
       </label>
       <label>Message<textarea rows={5} value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="Tell us what happened (include the puzzle number if it's about a puzzle)" /></label>
       <a className={`primary btn ${msg.trim() ? '' : 'disabled'}`} aria-disabled={!msg.trim()}
-        href={msg.trim() ? `mailto:${CONFIG.feedbackEmail}?subject=${encodeURIComponent(`[${kind}] Wonderfolio Puzzles`)}&body=${encodeURIComponent(`${msg}\n\n— Puzzle #${dayNumber(localDay())}, ${navigator.userAgent}`)}` : undefined}>
+        href={msg.trim() ? `mailto:${CONFIG.feedbackEmail}?subject=${encodeURIComponent(`[${kind}] Wonderfolio Brain Games`)}&body=${encodeURIComponent(`${msg}\n\n— Puzzle #${dayNumber(localDay())}, ${navigator.userAgent}`)}` : undefined}>
         Send via email
       </a>
       <p className="muted small">Opens your email app. We only use your email address to reply.</p>
@@ -475,8 +475,8 @@ function Contact() {
 function About() {
   return (
     <section className="card prose">
-      <h1>About Wonderfolio Puzzles</h1>
-      <p>Wonderfolio Puzzles is a calm daily brain break from <b>Wonderfolio Studio</b>. Every day you get five short, original puzzles — a number trail, a mental-maths chain, a symbol equation, a logic deduction and a mini grid.</p>
+      <h1>About Wonderfolio Brain Games</h1>
+      <p>Wonderfolio Brain Games is a calm daily brain break from <b>Wonderfolio Studio</b>. Every day you get five short, original puzzles — a number trail, a mental-maths chain, a symbol equation, a logic deduction and a mini grid.</p>
       <h2>Why it’s different</h2>
       <ul>
         <li><b>Every puzzle is machine-checked.</b> Each one is re-solved by an independent checker before it’s published, so there is exactly one correct answer.</li>
@@ -514,7 +514,7 @@ function Terms() {
     <section className="card prose">
       <h1>Terms of use</h1>
       <p className="muted small">Last updated 3 December 2026</p>
-      <p>Wonderfolio Puzzles is provided free for personal entertainment “as is”, without warranties. Puzzles, text and design are © Wonderfolio Studio; you may share your results and screenshots, but please don’t copy the puzzle bank or republish puzzles commercially.</p>
+      <p>Wonderfolio Brain Games is provided free for personal entertainment “as is”, without warranties. Puzzles, text and design are © Wonderfolio Studio; you may share your results and screenshots, but please don’t copy the puzzle bank or republish puzzles commercially.</p>
       <p>Paid extras (such as printable puzzle books or an ad-free pass), if offered, are sold through the checkout provider shown at purchase and are subject to its terms and our refund policy stated on the product page.</p>
       <p>We may change or discontinue features. These terms are governed by the laws of India. Contact: {CONFIG.feedbackEmail}.</p>
     </section>
@@ -564,9 +564,9 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <a href="#/" className="brand" aria-label="Wonderfolio Puzzles home">
+        <a href="#/" className="brand" aria-label="Wonderfolio Brain Games home">
           <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width="34" height="34" />
-          <span>Wonderfolio <em>Puzzles</em></span>
+          <span>Wonderfolio <em>Brain Games</em></span>
         </a>
         <span className="streak" title="current streak">🔥 {computeStreak(state).current}</span>
       </header>

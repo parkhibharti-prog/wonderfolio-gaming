@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wonderfolio-puzzles.netlify.app/sitemap.xml
+Sitemap: https://wonderfolio-puzzles.onrender.com/sitemap.xml

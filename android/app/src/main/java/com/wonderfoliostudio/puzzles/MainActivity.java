@@ -11,7 +11,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.webkit.WebViewAssetLoader;
 
-/** Wonderfolio Puzzles: the tested web game, bundled inside the app so it works fully offline. No ads, no tracking. */
+/** Wonderfolio Brain Games: the tested web game, bundled inside the app so it works fully offline. No ads, no tracking. */
 public class MainActivity extends Activity {
   private WebView game;
 

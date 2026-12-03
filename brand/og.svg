@@ -2,7 +2,7 @@
 <rect width="1200" height="630" fill="#1f3d2b"/>
 <rect x="30" y="30" width="1140" height="570" rx="28" fill="none" stroke="#c9a227" stroke-width="4"/>
 <image href="icons/icon-512.png" x="80" y="165" width="300" height="300"/>
-<text x="420" y="255" font-family="DejaVu Serif, Georgia, serif" font-size="60" font-weight="700" fill="#fbf7ee">Wonderfolio <tspan fill="#c9a227">Puzzles</tspan></text>
+<text x="420" y="255" font-family="DejaVu Serif, Georgia, serif" font-size="50" font-weight="700" fill="#fbf7ee">Wonderfolio <tspan fill="#c9a227">Brain Games</tspan></text>
 <text x="420" y="330" font-family="DejaVu Sans, Arial" font-size="34" fill="#d9e3d5">Five small puzzles. One sharper mind.</text>
 <text x="420" y="395" font-family="DejaVu Sans, Arial" font-size="30" fill="#c9a227">Free · New every day · No sign-up</text>
 </svg>

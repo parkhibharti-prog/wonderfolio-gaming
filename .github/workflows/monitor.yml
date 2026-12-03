@@ -8,7 +8,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env: { SITE: "https://wonderfolio-puzzles.netlify.app" }
+    env: { SITE: "https://wonderfolio-puzzles.onrender.com" }
     steps:
       - uses: actions/checkout@v4
       - name: Uptime + key pages + sitemap links

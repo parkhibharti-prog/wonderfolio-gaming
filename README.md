@@ -1,4 +1,4 @@
-# Wonderfolio Puzzles
+# Wonderfolio Brain Games
 
 Five small, original brain puzzles every day — a Progressive Web App by **Wonderfolio Studio**.
 Number Trail · Quick Chain · Symbol Scales · Who's Who · Mini Grid. Free, no sign-up, works offline.
@@ -32,7 +32,7 @@ Copy `.env.example` to `.env.local` to set optional services. The app works with
 ## Deploy (Netlify, free tier)
 1. Push this folder to a GitHub repo.
 2. Netlify → Add new site → Import from Git → pick the repo. Build settings come from `netlify.toml`.
-3. Site name: `wonderfolio-puzzles` → https://wonderfolio-puzzles.netlify.app
+3. Site name: `wonderfolio-puzzles` → https://wonderfolio-puzzles.onrender.com
 4. Optional env vars in Netlify (see `.env.example`). Never commit secrets.
 
 ## Daily content runway

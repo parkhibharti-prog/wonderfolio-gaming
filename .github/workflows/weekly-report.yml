@@ -16,6 +16,6 @@ jobs:
       - run: node scripts/weekly-report.mjs
         env:
           PLAUSIBLE_API_KEY: ${{ secrets.PLAUSIBLE_API_KEY }}
-          PLAUSIBLE_SITE: wonderfolio-puzzles.netlify.app
+          PLAUSIBLE_SITE: wonderfolio-puzzles.onrender.com
       - uses: peter-evans/create-pull-request@v6
         with: { branch: reports/weekly, title: "Weekly report", commit-message: "report: weekly" }

@@ -16,7 +16,7 @@ const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); retur
 const START = arg('--start', '2026-12-08');
 const DAYS = Number(arg('--days', '30'));
 const VIDEO = !process.argv.includes('--no-video');
-const SITE = 'https://wonderfolio-puzzles.netlify.app';
+const SITE = process.env.VITE_SITE_URL || 'https://wonderfolio-puzzles.onrender.com';
 const out = path.join(root, 'marketing');
 for (const d of ['cards', 'videos']) fs.mkdirSync(path.join(out, d), { recursive: true });
 
@@ -83,7 +83,7 @@ function questionSvg(p: Puzzle, day: number, W: number, H: number) {
 <rect width="${W}" height="${H}" fill="${IVORY}"/>
 <rect width="${W}" height="${300 * s}" fill="${G}"/>
 ${logo(130 * s, 150 * s, 62 * s)}
-<text x="${220 * s}" y="${140 * s}" font-family="${SERIF}" font-weight="700" font-size="${54 * s}" fill="${IVORY}">Wonderfolio <tspan fill="${GOLD}">Puzzles</tspan></text>
+<text x="${220 * s}" y="${140 * s}" font-family="${SERIF}" font-weight="700" font-size="${54 * s}" fill="${IVORY}">Wonderfolio <tspan fill="${GOLD}">Brain Games</tspan></text>
 <text x="${220 * s}" y="${200 * s}" font-family="${SANS}" font-size="${36 * s}" fill="#d9e3d5">Daily brain break · Day ${day}</text>
 <g transform="translate(0 ${shift})">
 <rect x="${W / 2 - 300 * s}" y="${345 * s}" width="${600 * s}" height="${64 * s}" rx="${32 * s}" fill="#f3ecd9"/>
@@ -92,7 +92,7 @@ ${body}
 </g>
 <rect y="${H - 190 * s}" width="${W}" height="${190 * s}" fill="${G}"/>
 <text x="${W / 2}" y="${H - 112 * s}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="${44 * s}" fill="${GOLD}">Comment your answer 👇</text>
-<text x="${W / 2}" y="${H - 52 * s}" text-anchor="middle" font-family="${SANS}" font-size="${34 * s}" fill="${IVORY}">Play 5 free puzzles a day · wonderfolio-puzzles.netlify.app</text>
+<text x="${W / 2}" y="${H - 52 * s}" text-anchor="middle" font-family="${SANS}" font-size="${34 * s}" fill="${IVORY}">Play 5 free puzzles a day · ${SITE.replace('https://', '')}</text>
 </svg>`;
 }
 
@@ -106,7 +106,7 @@ ${logo(W / 2, 330 * s, 110 * s)}
 <text x="${W / 2}" y="${700 * s}" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="${92 * s}" fill="${GOLD}">${esc(ans)}</text>
 ${expl.map((l, i) => `<text x="${W / 2}" y="${(820 + i * 66) * s}" text-anchor="middle" font-family="${SANS}" font-size="${44 * s}" fill="${IVORY}">${esc(l)}</text>`).join('')}
 <text x="${W / 2}" y="${H - 260 * s}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="${48 * s}" fill="${IVORY}">Did you get it? Today's 5 are waiting.</text>
-<text x="${W / 2}" y="${H - 190 * s}" text-anchor="middle" font-family="${SANS}" font-size="${38 * s}" fill="${GOLD}">wonderfolio-puzzles.netlify.app</text>
+<text x="${W / 2}" y="${H - 190 * s}" text-anchor="middle" font-family="${SANS}" font-size="${38 * s}" fill="${GOLD}">${SITE.replace('https://', '')}</text>
 </svg>`;
 }
 
@@ -151,7 +151,7 @@ picks.forEach((p, i) => {
   const pinTitle = `${name} Puzzle with Answer — ${p.difficulty === 'easy' ? 'Easy' : 'Medium'} Brain Teaser for Adults`;
   const pinDesc = `Can you solve this ${name.toLowerCase()} puzzle? ${q} Tap through for the answer, a step-by-step explanation and 5 free daily puzzles. Great quick brain break for adults.`;
   rows.push([String(day), date, p.id, name, p.difficulty, hook, ig, ytTitle, ytDesc, fb, pinTitle, pinDesc, tags, 'Play 5 free puzzles a day', link, VIDEO ? files.video : '', files.pin, files.story, files.answer, 'DRAFT – awaiting owner approval']);
-  scripts.push(`## Day ${day} — ${date} — ${name} (${p.id})\n- **Hook (0–1s, on screen + VO):** “${hook}”\n- **Puzzle (1–8s):** VO: “${q}${p.kind === 'choice' && p.lines ? ' ' + p.lines.map(minus).join('. ') : ''}” — on-screen timer drains.\n- **Reveal (8–11s):** VO: “${p.kind === 'choice' ? `The answer is ${p.answer}. ${p.explanation}` : 'Here is the finished grid — every row, column and box uses 1 to 4 once.'}”\n- **CTA (end card):** VO: “Comment if you got it — and play five free puzzles a day at Wonderfolio Puzzles.”\n- **Thumbnail:** ${files.pin} (Pinterest) / first frame of ${files.video}\n`);
+  scripts.push(`## Day ${day} — ${date} — ${name} (${p.id})\n- **Hook (0–1s, on screen + VO):** “${hook}”\n- **Puzzle (1–8s):** VO: “${q}${p.kind === 'choice' && p.lines ? ' ' + p.lines.map(minus).join('. ') : ''}” — on-screen timer drains.\n- **Reveal (8–11s):** VO: “${p.kind === 'choice' ? `The answer is ${p.answer}. ${p.explanation}` : 'Here is the finished grid — every row, column and box uses 1 to 4 once.'}”\n- **CTA (end card):** VO: “Comment if you got it — and play five free puzzles a day at Wonderfolio Brain Games.”\n- **Thumbnail:** ${files.pin} (Pinterest) / first frame of ${files.video}\n`);
 });
 
 const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
