@@ -3,6 +3,7 @@ import { CATEGORIES, type Category, type Difficulty, type Puzzle } from '../engi
 import { hashString } from '../engine/rng';
 
 export const BANK = bankJson as Puzzle[];
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string) || 'https://wonderfolio-puzzles.netlify.app';
 export const byCategory = (c: Category, d?: Difficulty) => BANK.filter((p) => p.category === c && (!d || p.difficulty === d));
 
 /* ---------- dates: always the player's LOCAL calendar day (avoids timezone streak bugs) ---------- */
@@ -134,5 +135,5 @@ export function unlockAchievements(s: State): { state: State; unlocked: string[]
 export function shareText(rec: DayRecord) {
   const row = rec.results.map((r) => (r.correct ? (r.hint ? '🟨' : '🟩') : '⬜')).join('');
   const total = rec.results.reduce((a, r) => a + r.score, 0);
-  return `Wonderfolio Puzzles #${dayNumber(rec.day)}\n${row}  ${total} pts\nPlay today's five: https://wonderfolio-puzzles.netlify.app`;
+  return `Wonderfolio Puzzles #${dayNumber(rec.day)}\n${row}  ${total} pts\nPlay today's five: ${SITE_URL}`;
 }

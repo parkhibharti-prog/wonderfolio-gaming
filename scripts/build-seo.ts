@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CATEGORIES, CATEGORY_INFO, type Category, type Puzzle } from '../src/engine/types';
 
-const SITE = process.env.SITE_URL || 'https://wonderfolio-puzzles.netlify.app';
+const SITE = process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://wonderfolio-puzzles.netlify.app';
 const root = path.resolve(import.meta.dirname, '..');
 const bank: Puzzle[] = JSON.parse(fs.readFileSync(path.join(root, 'src/data/puzzles.json'), 'utf8'));
 const out = path.join(root, 'public/puzzles');
