@@ -1,0 +1,21 @@
+# I. Weekly performance report + K. revenue/expense monitoring. Pulls Plausible stats if a key is set
+# (secret PLAUSIBLE_API_KEY) and appends to reports/weekly.md via PR. No key -> report says "no live data".
+name: Weekly report
+on:
+  schedule: [{ cron: "0 4 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/weekly-report.mjs
+        env:
+          PLAUSIBLE_API_KEY: ${{ secrets.PLAUSIBLE_API_KEY }}
+          PLAUSIBLE_SITE: wonderfolio-puzzles.netlify.app
+      - uses: peter-evans/create-pull-request@v6
+        with: { branch: reports/weekly, title: "Weekly report", commit-message: "report: weekly" }

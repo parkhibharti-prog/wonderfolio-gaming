@@ -1,0 +1,6 @@
+{ "note": "Update when anything is bought. Kept in USD.", "items": [
+  { "name": "Netlify (free tier)", "usdPerMonth": 0 },
+  { "name": "GitHub Actions (free tier, public or <2,000 min)", "usdPerMonth": 0 },
+  { "name": "Plausible analytics (optional, after trial)", "usdPerMonth": 0 },
+  { "name": "AI API calls", "usdPerMonth": 0 }
+] }

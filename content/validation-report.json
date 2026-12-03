@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-03T06:23:17.836Z",
+  "total": 500,
+  "report": {
+    "sequence": {
+      "attempted": 133,
+      "published": 100,
+      "rejected": 0,
+      "duplicates": 33
+    },
+    "quickmath": {
+      "attempted": 100,
+      "published": 100,
+      "rejected": 0,
+      "duplicates": 0
+    },
+    "symbols": {
+      "attempted": 102,
+      "published": 100,
+      "rejected": 0,
+      "duplicates": 2
+    },
+    "whoswho": {
+      "attempted": 100,
+      "published": 100,
+      "rejected": 0,
+      "duplicates": 0
+    },
+    "minigrid": {
+      "attempted": 100,
+      "published": 100,
+      "rejected": 0,
+      "duplicates": 0
+    }
+  }
+}

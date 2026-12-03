@@ -1,0 +1,36 @@
+{
+  "name": "wonderfolio-puzzles",
+  "version": "1.0.0",
+  "description": "Wonderfolio Puzzles — five original daily brain puzzles (PWA)",
+  "scripts": {
+    "dev": "vite",
+    "puzzles": "tsx scripts/generate-puzzles.ts",
+    "puzzles:add": "tsx scripts/generate-puzzles.ts --add 20",
+    "seo": "tsx scripts/build-seo.ts",
+    "marketing": "tsx scripts/build-marketing.ts",
+    "build": "tsx scripts/build-seo.ts && tsc && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run test && npm run build && npm run test:e2e"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
