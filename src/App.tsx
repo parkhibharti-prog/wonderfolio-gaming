@@ -195,6 +195,11 @@ function Home({ state }: { state: State }) {
           </button>
           <span className="muted">Today: <b>{difficultyFor(today)}</b></span>
         </div>
+        {/android/i.test(navigator.userAgent) && !/; wv\)/.test(navigator.userAgent) && (
+          <a className="ghost btn app-dl" href={`${import.meta.env.BASE_URL}download/wonderfolio-puzzles.apk`} onClick={() => track('android_download')}>
+            ⬇ Get the free Android app
+          </a>
+        )}
         <div className="stats-mini">
           <div><b>{current}</b><span>day streak</span></div>
           <div><b>{best}</b><span>best streak</span></div>
@@ -435,6 +440,9 @@ function Settings({ state, update, installEvt }: { state: State; update: (fn: (s
       {installEvt ? <button className="primary" onClick={() => installEvt.prompt()}>Add to home screen</button>
         : isIOS ? <p className="muted">On iPhone/iPad: tap the Share button in Safari, then “Add to Home Screen”.</p>
           : <p className="muted">Use your browser menu → “Install app” or “Add to home screen”. Once installed, puzzles work offline.</p>}
+      {/android/i.test(navigator.userAgent) && !/; wv\)/.test(navigator.userAgent) && (
+        <p><a className="primary btn" href={`${import.meta.env.BASE_URL}download/wonderfolio-puzzles.apk`}>Download the Android app (free)</a><br /><small className="muted">If your phone asks, allow installs from your browser. The app is free, has no ads and works offline.</small></p>
+      )}
       <h2>Your data</h2>
       <div className="row">
         <button className="ghost" onClick={exportData}>Download my progress</button>
