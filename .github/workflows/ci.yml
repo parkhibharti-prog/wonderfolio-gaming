@@ -1,7 +1,7 @@
 # F. Application testing + G. Continuous deployment (Netlify deploys automatically from main once linked)
 name: CI
 on:
-  push: { branches: [main] }
+  push: { branches: [wonderfolio-puzzles-app] }
   pull_request:
 jobs:
   test:
