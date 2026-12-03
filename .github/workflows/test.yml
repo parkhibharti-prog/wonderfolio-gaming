@@ -9,3 +9,4 @@ jobs:
         with:
           node-version: '22'
       - run: node test.cjs
+      - run: node block-puzzle.test.cjs
