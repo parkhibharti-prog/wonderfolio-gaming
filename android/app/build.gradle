@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.wonderfoliostudio.puzzles'
+ compileSdk 36
+ defaultConfig {
+  applicationId 'com.wonderfoliostudio.puzzles'
+  minSdk 23
+  targetSdk 36
+  versionCode 1
+  versionName '1.0.0'
+ }
+ buildFeatures { buildConfig true }
+ sourceSets { main { assets.srcDir layout.buildDirectory.dir('generated/gameAssets') } }
+}
+tasks.register('copyGameAssets', Copy) {
+ from(rootProject.projectDir.parentFile) { include 'index.html','arcade.js','engine.js','privacy.html','manifest.webmanifest','icon.svg','sw.js' }
+ into layout.buildDirectory.dir('generated/gameAssets')
+}
+tasks.named('preBuild').configure { dependsOn 'copyGameAssets' }
+dependencies {
+ implementation 'androidx.webkit:webkit:1.14.0'
+ implementation 'com.google.android.gms:play-services-ads:25.4.0'
+ implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}
