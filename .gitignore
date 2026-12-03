@@ -8,3 +8,4 @@ qa
 *.log
 .netlify
 marketing/videos
+dist-android

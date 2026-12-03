@@ -1,0 +1,37 @@
+# Builds the Android app (free, on GitHub's servers) and publishes it to the website as a direct download.
+name: Android app
+on:
+  push:
+    branches: [wonderfolio-puzzles-app]
+    paths: ['android/**', 'src/**', 'index.html', '.github/workflows/android-apk.yml']
+permissions: { contents: write }
+concurrency: { group: android-apk, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build the game with relative paths for the app
+        run: npx vite build --base ./ --outDir dist-android
+        env: { VITE_SITE_URL: "https://wonderfolio-puzzles.onrender.com" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+      - run: gradle -p android :app:assembleDebug
+      - name: Publish APK to the website
+        run: |
+          mkdir -p public/download
+          cp android/app/build/outputs/apk/debug/app-debug.apk public/download/wonderfolio-puzzles.apk
+          git config user.name "wonderfolio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/download/wonderfolio-puzzles.apk
+          git diff --cached --quiet && echo "unchanged" || (git commit -m "app: publish Android APK" && git push origin HEAD:wonderfolio-puzzles-app)
+      - uses: actions/upload-artifact@v4
+        with: { name: wonderfolio-puzzles-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
