@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+  <rect width="2560" height="1440" fill="#1F3D2B"/>
+  <g opacity="0.10" fill="none" stroke="#FBF7EE" stroke-width="6">
+    <rect x="140" y="260" width="180" height="180" rx="28"/>
+    <rect x="300" y="980" width="140" height="140" rx="24"/><rect x="2120" y="300" width="140" height="140" rx="24"/>
+  </g>
+  <g font-family="Archivo Black" fill="#FBF7EE" opacity="0.13" font-size="120">
+    <text x="420" y="430">2 · 4 · 8 · ?</text>
+    <text x="1650" y="1200">● × ■ = ?</text>
+  </g>
+  <!-- safe area 1546x423 centred: x 507-2053, y 508-931 -->
+  <defs><mask id="b"><rect width="2560" height="1440" fill="#fff"/><circle cx="752" cy="608" r="40" fill="#000"/><circle cx="772" cy="660" r="32" fill="#000"/></mask></defs>
+  <g mask="url(#b)"><circle cx="660" cy="720" r="130" fill="#C9A227"/></g>
+  <text x="660" y="775" font-family="Archivo Black" font-size="150" fill="#1F3D2B" text-anchor="middle">?</text>
+  <text x="840" y="700" font-family="Archivo Black" font-size="108" fill="#FBF7EE">Mind Snack Puzzles</text>
+  <text x="846" y="800" font-family="DM Sans" font-weight="700" font-size="50" fill="#C9A227">Solve it in 10 seconds · New puzzle every day</text>
+  <text x="846" y="870" font-family="DM Sans" font-size="40" fill="#FBF7EE" opacity="0.85">Daily Shorts + a weekly 1-hour brain workout</text>
+</svg>
