@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { IconHome, IconStar, IconPuzzle, IconChart, IconGear, IconFlame, IconBulb, IconPlay, IconCheck, IconX } from './icons';
 import { CATEGORIES, CATEGORY_INFO, type Category, type Difficulty, type GridPuzzle, type Puzzle } from './engine/types';
 import {
   ACHIEVEMENTS, BANK, addDays, applyFreeze, byCategory, computeStreak, dailySet, dayNumber, difficultyFor,
@@ -72,9 +73,9 @@ function PuzzleView({ puzzle, onDone, showTimer = true, compact = false }: { puz
   };
 
   return (
-    <article className="card puzzle" aria-live="polite">
+    <article className={`card puzzle top-${puzzle.category}`} aria-live="polite">
       <header className="puzzle-head">
-        <span className="chip"><span aria-hidden>{info.icon}</span> {info.name}</span>
+        <span className={`chip cat-chip chip-${puzzle.category}`}>{info.name}</span>
         <span className={`chip diff-${puzzle.difficulty}`}>{puzzle.difficulty}</span>
         {showTimer && <span className="timer" aria-label="time elapsed">{fmtTime(sec)}</span>}
       </header>
@@ -84,11 +85,14 @@ function PuzzleView({ puzzle, onDone, showTimer = true, compact = false }: { puz
       )}
       {puzzle.kind === 'choice' ? (
         <div className="choices" role="group" aria-label="answer choices">
-          {puzzle.choices.map((c) => {
+          {puzzle.choices.map((c, i) => {
             const state = picked ? (c === puzzle.answer ? 'right' : c === picked ? 'wrong' : 'dim') : '';
             return (
               <button key={c} className={`choice ${state}`} disabled={!!picked}
-                onClick={() => { setPicked(c); finish(c === puzzle.answer); }}>{c}</button>
+                onClick={() => { setPicked(c); finish(c === puzzle.answer); }}>
+                <span className="key" aria-hidden>{state === 'right' ? <IconCheck size={16} /> : state === 'wrong' ? <IconX size={16} /> : 'ABCD'[i]}</span>
+                <span className="val">{c}</span>
+              </button>
             );
           })}
         </div>
@@ -97,9 +101,9 @@ function PuzzleView({ puzzle, onDone, showTimer = true, compact = false }: { puz
       )}
       {!finished && (
         <div className="row">
-          {hint ? <p className="hint">💡 {puzzle.hint}</p> : (
+          {hint ? <p className="hint"><IconBulb size={18} /> {puzzle.hint}</p> : (
             <button className="ghost" onClick={() => rewardedHint(() => { setHint(true); track('hint', { category: puzzle.category }); })}>
-              {inAndroidApp() ? <>▶ Watch a short ad for a hint <small>(−30 pts)</small></> : <>💡 Show a hint <small>(−30 pts)</small></>}
+              {inAndroidApp() ? <><IconPlay size={16} /> Watch a short ad for a hint <small>(−30 pts)</small></> : <><IconBulb size={18} /> Show a hint <small>(−30 pts)</small></>}
             </button>
           )}
         </div>
@@ -266,13 +270,14 @@ function Daily({ state, update, setToast }: { state: State; update: (fn: (s: Sta
           <button className="primary" onClick={share}>Share result</button>
           <button className="ghost" onClick={() => go('practice')}>Keep practising</button>
         </div>
-        <p className="muted small">Next set unlocks at midnight your time. Your streak: <b>{computeStreak(state).current}</b> 🔥</p>
+        <p className="muted small">Next set unlocks at midnight your time. Your streak: <b>{computeStreak(state).current}</b> day{computeStreak(state).current === 1 ? '' : 's'}.</p>
       </section>
     );
   }
   const p = set[idx];
   return (
     <>
+      <p className="step-label">Puzzle {idx + 1} of {set.length}</p>
       <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={set.length} aria-valuenow={idx} aria-label={`puzzle ${idx + 1} of ${set.length}`}>
         {set.map((_, i) => <span key={i} className={i < idx ? 'done' : i === idx ? 'now' : ''} />)}
       </div>
@@ -561,7 +566,7 @@ export default function App() {
     }
   })();
 
-  const nav: [Route, string, string][] = [['', 'Home', '⌂'], ['daily', 'Daily', '★'], ['practice', 'Practice', '✎'], ['stats', 'Progress', '▤'], ['settings', 'Settings', '⚙']];
+  const nav: [Route, string, JSX.Element][] = [['', 'Home', <IconHome />], ['daily', 'Daily', <IconStar />], ['practice', 'Practice', <IconPuzzle />], ['stats', 'Progress', <IconChart />], ['settings', 'Settings', <IconGear />]];
   return (
     <div className="app">
       <header className="top">
@@ -569,7 +574,7 @@ export default function App() {
           <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width="34" height="34" />
           <span>Mind Snack <em>Puzzles</em></span>
         </a>
-        <span className="streak" title="current streak">🔥 {computeStreak(state).current}</span>
+        <span className="streak" title="current streak"><IconFlame size={18} /> {computeStreak(state).current}</span>
       </header>
       <main>{page}</main>
       <footer className="foot">
@@ -577,7 +582,7 @@ export default function App() {
         <span>© 2026 Mind Snack Puzzles</span>
       </footer>
       <nav className="tabbar" aria-label="main">
-        {nav.map(([r, label, icon]) => <a key={r} href={`#/${r}`} className={route === r ? 'on' : ''} aria-current={route === r ? 'page' : undefined}><span aria-hidden>{icon}</span>{label}</a>)}
+        {nav.map(([r, label, icon]) => <a key={r} href={`#/${r}`} className={route === r ? 'on' : ''} aria-current={route === r ? 'page' : undefined}><span className="ico">{icon}</span>{label}</a>)}
       </nav>
       {state.settings.analytics === null && (
         <div className="consent" role="dialog" aria-label="privacy choices">
