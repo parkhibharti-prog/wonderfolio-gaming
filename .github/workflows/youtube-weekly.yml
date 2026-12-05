@@ -1,0 +1,55 @@
+name: Mind Snack Puzzles — weekly YouTube videos
+# Every Friday 18:00 IST: render next week's 7 Shorts (Sat→Fri) + one 1-hour brain workout
+# from the validated puzzle bank and push them to the `youtube-media` branch.
+# Uploading/scheduling in YouTube Studio happens separately (Claude, in the browser).
+on:
+  schedule:
+    - cron: '30 12 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: youtube-weekly
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: wonderfolio-puzzles-app
+          fetch-depth: 0
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q pillow
+          sudo mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/archivoblack
+          sudo curl -sSL -o /usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf \
+            https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf
+      - name: Render
+        run: |
+          START=$(TZ=Asia/Kolkata date -d 'next saturday' +%F)
+          echo "START=$START" >> $GITHUB_ENV
+          python3 scripts/make_videos.py shorts --count 7 --start "$START" --out out/shorts
+          python3 scripts/make_videos.py workout --minutes 60 --out out/workout
+          rm -rf out/shorts/tmp out/workout/tmpw*
+      - name: Save puzzle-usage state
+        run: |
+          git config user.name "wonderfolio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add content/video-state.json
+          git commit -m "video state: week of $START [skip ci]" || true
+          git push origin HEAD:wonderfolio-puzzles-app
+      - name: Publish media
+        run: |
+          git fetch origin youtube-media
+          git worktree add ../media origin/youtube-media
+          mkdir -p ../media/shorts/$START ../media/workouts
+          cp out/shorts/*.mp4 out/shorts/*.png out/shorts/shorts.json ../media/shorts/$START/
+          cp out/workout/* ../media/workouts/
+          cd ../media
+          git add -A
+          git commit -m "Videos for week of $START"
+          git push origin HEAD:youtube-media
