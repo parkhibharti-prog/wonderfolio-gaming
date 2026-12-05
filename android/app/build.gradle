@@ -6,7 +6,7 @@ android {
   applicationId 'com.wonderfoliostudio.puzzles'
   minSdk 23
   targetSdk 35
-  versionCode 3
+  versionCode 4
   versionName '1.2.0'
   // AdMob (Wonderfolio Studio account). IDs are public identifiers, not secrets.
   manifestPlaceholders = [admobAppId: 'ca-app-pub-2303794562360619~8905088961']

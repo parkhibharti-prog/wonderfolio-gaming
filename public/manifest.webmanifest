@@ -1,6 +1,6 @@
 {
-  "name": "Wonderfolio Brain Games",
-  "short_name": "Brain Games",
+  "name": "Mind Snack Puzzles",
+  "short_name": "Mind Snack",
   "description": "Five small daily brain games \u2014 numbers, logic and a mini grid.",
   "start_url": "/?source=pwa",
   "scope": "/",

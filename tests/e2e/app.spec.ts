@@ -13,7 +13,7 @@ test('home page loads with branding, CTA and no console errors', async ({ page }
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Five small puzzles');
   await expect(page.getByRole('button', { name: /Play today/ })).toBeVisible();
-  await expect(page).toHaveTitle(/Wonderfolio Brain Games/);
+  await expect(page).toHaveTitle(/Mind Snack Puzzles/);
   expect(errors).toEqual([]);
 });
 

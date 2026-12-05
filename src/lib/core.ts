@@ -135,5 +135,5 @@ export function unlockAchievements(s: State): { state: State; unlocked: string[]
 export function shareText(rec: DayRecord) {
   const row = rec.results.map((r) => (r.correct ? (r.hint ? '🟨' : '🟩') : '⬜')).join('');
   const total = rec.results.reduce((a, r) => a + r.score, 0);
-  return `Wonderfolio Brain Games #${dayNumber(rec.day)}\n${row}  ${total} pts\nPlay today's five: ${SITE_URL}`;
+  return `Mind Snack Puzzles #${dayNumber(rec.day)}\n${row}  ${total} pts\nPlay today's five: ${SITE_URL}`;
 }
