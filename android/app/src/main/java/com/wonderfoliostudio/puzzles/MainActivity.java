@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
   @Override public void onCreate(Bundle state) {
     super.onCreate(state);
     game = new WebView(this);
-    game.setBackgroundColor(0xFFFBF7EE);
+    game.setBackgroundColor(0xFFF4F5FB);
     WebSettings s = game.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);

@@ -1,22 +1,24 @@
 :root {
-  --green: #1f3d2b; --green-2: #2e5a40; --gold: #c9a227; --gold-soft: #f3e7bd; --ivory: #fbf7ee;
-  --bg: #fbf7ee; --surface: #ffffff; --ink: #1b2620; --muted: #5d6b63; --line: #e6dfcd;
-  --gold-text: #7d6110; --ok: #2f7d4f; --ok-bg: #e4f3e9; --no: #b3412e; --no-bg: #fbe7e2; --warn-bg: #fdf3d4;
-  --radius: 16px; --shadow: 0 1px 2px rgba(20,40,28,.06), 0 8px 24px rgba(20,40,28,.06);
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  /* "Snack" theme: deep navy + electric yellow, bright tile colours per game (Block Blast / Wordle-style contrast) */
+  --green: #141a46; --green-2: #2b3590; --gold: #ffd23f; --gold-soft: #fff3c4; --ivory: #ffffff;
+  --bg: #f4f5fb; --surface: #ffffff; --ink: #141a46; --muted: #575d82; --line: #e1e4f2;
+  --gold-text: #7a5d00; --ok: #15803d; --ok-bg: #dcfce7; --no: #c62828; --no-bg: #fee2e2; --warn-bg: #fff3c4;
+  --c-seq: #3b82f6; --c-math: #f97316; --c-sym: #a855f7; --c-who: #ec4899; --c-grid: #22c55e;
+  --radius: 18px; --shadow: 0 1px 2px rgba(20,26,70,.06), 0 10px 28px rgba(20,26,70,.08);
+  --serif: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #0f1a14; --surface: #17251d; --ink: #eef1ea; --muted: #a6b3aa; --line: #2a3b31;
-  --gold-text: #d9b443; --ok-bg: #1d3a28; --no-bg: #3d211b; --warn-bg: #3a3218; --gold-soft: #3a3218; --shadow: none; color-scheme: dark;
+  --bg: #0b0f2b; --surface: #151b45; --ink: #eef0ff; --muted: #a9aed6; --line: #2a3270;
+  --gold-text: #ffd23f; --ok-bg: #12351f; --no-bg: #3d1717; --warn-bg: #3a3214; --gold-soft: #3a3214; --shadow: none; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
 [data-motion='reduce'] * { transition: none !important; animation: none !important; }
 a { color: var(--green-2); }
 [data-theme='dark'] a { color: var(--gold); }
-h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0 0 .5rem; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 800; line-height: 1.2; margin: 0 0 .5rem; }
 h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); }
 button, select, textarea, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -30,8 +32,8 @@ button { cursor: pointer; }
 .streak { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-weight: 600; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
-.hero { background: linear-gradient(160deg, var(--green) 0%, #24492f 100%); color: var(--ivory); border: 0; padding: 28px 24px; }
-.hero .muted, .hero .lede { color: #d9e3d5; }
+.hero { background: linear-gradient(150deg, var(--green) 0%, #2b3590 100%); color: var(--ivory); border: 0; padding: 28px 24px; }
+.hero .muted, .hero .lede { color: #d4d8f5; }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 700; color: var(--gold-text); margin: 0 0 6px; }
 .hero .eyebrow { color: var(--gold); }
 .lede { font-size: 1.07rem; color: var(--muted); max-width: 52ch; }
@@ -141,3 +143,13 @@ select, textarea { background: var(--surface); border: 1.5px solid var(--line); 
 @media (max-width: 420px) { .g6 { grid-template-columns: repeat(6, 46px); } .card { padding: 18px; } }
 
 .app-dl { margin-top: 14px; color: var(--ivory) !important; border-color: rgba(255,255,255,.35); }
+
+/* bright per-game tiles (top puzzle apps colour-code each game) */
+.tile-sequence .cat-icon { background: var(--c-seq); color: #fff; }
+.tile-quickmath .cat-icon { background: var(--c-math); color: #fff; }
+.tile-symbols .cat-icon { background: var(--c-sym); color: #fff; }
+.tile-whoswho .cat-icon { background: var(--c-who); color: #fff; }
+.tile-minigrid .cat-icon { background: var(--c-grid); color: #fff; }
+.cat { border-top: 5px solid var(--line); }
+.tile-sequence { border-top-color: var(--c-seq); } .tile-quickmath { border-top-color: var(--c-math); }
+.tile-symbols { border-top-color: var(--c-sym); } .tile-whoswho { border-top-color: var(--c-who); } .tile-minigrid { border-top-color: var(--c-grid); }

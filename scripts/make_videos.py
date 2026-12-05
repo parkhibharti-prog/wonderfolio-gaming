@@ -22,7 +22,10 @@ STATE_FILE = os.path.join(ROOT, 'content/video-state.json')
 SITE = 'https://wonderfolio-puzzles.onrender.com'
 CHANNEL = 'Mind Snack Puzzles'
 
-GREEN, GREEN2, GOLD, GOLD2, IVORY, INK = '#1F3D2B', '#2A5039', '#C9A227', '#E8C95A', '#FBF7EE', '#173022'
+# 'Snack' theme: deep navy + electric yellow, bright colour per game (high-contrast, like top puzzle apps)
+GREEN, GREEN2, GOLD, GOLD2, IVORY, INK = '#141A46', '#1F2766', '#FFD23F', '#FFD23F', '#FFFFFF', '#141A46'
+OK, BAD = '#16A34A', '#DC2626'
+CATCOL = {'sequence': '#3B82F6', 'quickmath': '#F97316', 'symbols': '#A855F7', 'whoswho': '#EC4899', 'minigrid': '#22C55E'}
 F_HEAD = '/usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf'
 F_BODY = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 F_REG = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -90,6 +93,19 @@ def text_block(draw, x, y, text, fnt, width, fill, gap=1.25, align='left'):
     return y
 
 
+def tiles(d, W, H, s, col):
+    """Faint block tiles around the edges (Block-Blast style), tinted with the game colour."""
+    def mix(c, a):
+        c = c.lstrip('#'); bg = GREEN.lstrip('#')
+        return '#' + ''.join(f"{int(int(bg[i:i+2],16)*(1-a)+int(c[i:i+2],16)*a):02X}" for i in (0, 2, 4))
+    t = int(70 * s)
+    spots = [(0.02, 0.86), (0.08, 0.92), (0.90, 0.80), (0.84, 0.88), (0.93, 0.02), (0.88, 0.06)] if H > W else \
+            [(0.005, 0.90), (0.03, 0.80), (0.95, 0.88), (0.97, 0.78)]
+    for i, (fx, fy) in enumerate(spots):
+        x, y = int(fx * W), int(fy * H)
+        d.rounded_rectangle([x, y, x + t, y + t], radius=int(14 * s), fill=mix(col, 0.30 if i % 2 else 0.18))
+
+
 def cookie(draw, cx, cy, r):
     draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GOLD)
     for dx, dy, rr in ((0.75, -0.62, 0.32), (0.98, -0.25, 0.26)):
@@ -106,12 +122,12 @@ def grid_draw(draw, p, x, y, cell, show_solution):
         r, c = divmod(i, n)
         x0, y0 = x + c * cell, y + r * cell
         given = p['givens'][i]
-        draw.rectangle([x0, y0, x0 + cell, y0 + cell], fill=IVORY if given else '#FFFFFF', outline='#9AA89E', width=2)
+        draw.rectangle([x0, y0, x0 + cell, y0 + cell], fill='#EEF0FA' if given else '#FFFFFF', outline='#9AA89E', width=2)
         v = given or (p['solution'][i] if show_solution else 0)
         if v:
             s = str(v)
             w = draw.textlength(s, font=f)
-            draw.text((x0 + (cell - w) / 2, y0 + cell * 0.16), s, font=f, fill=INK if given else '#B8860B')
+            draw.text((x0 + (cell - w) / 2, y0 + cell * 0.16), s, font=f, fill=INK if given else '#2563EB')
     for k in range(0, n + 1):
         wdt = 7 if k % br == 0 else 0
         if wdt:
@@ -135,7 +151,7 @@ def _content(d, p, cx, cy, cwid, s, reveal, vertical):
         for ln in p.get('lines', []) or []:
             lines = wrap(d, ln.replace(' - ', ' − '), lf, cwid - 48 * s)
             hh = lf.size * (1.25 * len(lines) + 0.55)
-            d.rounded_rectangle([cx, cy, cx + cwid, cy + hh], radius=int(18 * s), fill='#EEE7D6')
+            d.rounded_rectangle([cx, cy, cx + cwid, cy + hh], radius=int(18 * s), fill='#EEF0FA')
             text_block(d, cx + 24 * s, cy + lf.size * 0.28, ln.replace(' - ', ' − '), lf, cwid - 48 * s, INK)
             cy += hh + lf.size * 0.25
         cy += 12 * s
@@ -147,20 +163,20 @@ def _content(d, p, cx, cy, cwid, s, reveal, vertical):
             r, col = divmod(i, 2)
             x0, y0 = cx + col * (chw + 24 * s), cy + r * (chh + 20 * s)
             right = reveal and c == p['answer']
-            fill = GOLD if right else ('#FFFFFF' if not reveal else '#F3EFE4')
-            outline = GREEN if right else '#CFC6B0'
+            fill = OK if right else ('#FFFFFF' if not reveal else '#F1F2F8')
+            outline = OK if right else '#C9CEEA'
             d.rounded_rectangle([x0, y0, x0 + chw, y0 + chh], radius=int(22 * s), fill=fill, outline=outline, width=4)
             lab = f'{"ABCD"[i]}  {c}'
             w = d.textlength(lab, font=cf)
             d.text((x0 + (chw - w) / 2, y0 + (chh - cf.size * 1.25) / 2), lab, font=cf,
-                   fill=GREEN if right else (INK if not reveal else '#9A9384'))
+                   fill='#FFFFFF' if right else (INK if not reveal else '#A3A8C3'))
         cy += 2 * (chh + 20 * s) + 10 * s
     if reveal:
         ef = font(F_REG, int((40 if vertical else 34) * s))
         ans = f'Answer: {p["answer"]}' if p['kind'] == 'choice' else 'Solved!'
-        d.text((cx, cy), ans, font=font(F_HEAD, int(48 * s)), fill=GREEN)
+        d.text((cx, cy), ans, font=font(F_HEAD, int(48 * s)), fill=OK)
         cy += 72 * s
-        cy = text_block(d, cx, cy, short_expl(p), ef, cwid, '#33443A', 1.3)
+        cy = text_block(d, cx, cy, short_expl(p), ef, cwid, '#3B4166', 1.3)
     return cy
 
 
@@ -185,6 +201,7 @@ def puzzle_card(p, W, H, box, reveal, header):
         img = Image.new('RGB', (W, H), GREEN)
         d = ImageDraw.Draw(img)
         hs = W / 1080 if vertical else W / 1920
+        tiles(d, W, H, hs, CATCOL[p['category']])
         # header: logo + name on one line, category chip on the next (vertical) / right (wide)
         cookie(d, bx + int(40 * hs), by + int(40 * hs), int(36 * hs))
         d.text((bx + int(92 * hs), by + int(10 * hs)), CHANNEL, font=font(F_HEAD, int(44 * hs)), fill=IVORY)
@@ -193,8 +210,8 @@ def puzzle_card(p, W, H, box, reveal, header):
         fc = font(F_BODY, int(28 * hs))
         cw = d.textlength(chip, font=fc) + 40 * hs
         chx, chy = (bx, by + int(96 * hs)) if vertical else (bx + bw - cw, by + int(14 * hs))
-        d.rounded_rectangle([chx, chy, chx + cw, chy + int(52 * hs)], radius=int(26 * hs), fill=GOLD)
-        d.text((chx + 20 * hs, chy + 10 * hs), chip, font=fc, fill=GREEN)
+        d.rounded_rectangle([chx, chy, chx + cw, chy + int(52 * hs)], radius=int(26 * hs), fill=CATCOL[p['category']])
+        d.text((chx + 20 * hs, chy + 10 * hs), chip, font=fc, fill='#FFFFFF')
         y = by + int((180 if vertical else 100) * hs)
         if header:
             y = text_block(d, bx, y, header, font(F_HEAD, int(60 * hs)), bw, GOLD2, 1.2, 'center') + 24 * hs
@@ -297,7 +314,7 @@ def make_segment(out, q_img, r_img, q_secs, r_secs, timer_box, tmp, pre=0.0, ver
          '-loop', '1', '-t', str(q_secs), '-framerate', str(FPS), '-i', qp,
          '-loop', '1', '-t', str(r_secs), '-framerate', str(FPS), '-i', rp,
          '-i', ap,
-         '-f', 'lavfi', '-i', f'color=c=0x1F3D2B:s={w + 20}x{h + 4}:r={FPS}',
+         '-f', 'lavfi', '-i', f'color=c=0x141A46:s={w + 20}x{h + 4}:r={FPS}',
          '-filter_complex', flt,
          '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '20',
          '-r', str(FPS), '-c:a', 'aac', '-b:a', '128k', '-shortest', out])

@@ -210,7 +210,7 @@ function Home({ state }: { state: State }) {
         <h2 className="section-title">Practise any time</h2>
         <div className="cat-grid">
           {CATEGORIES.map((c) => (
-            <a key={c} className="card cat" href={`#/practice?c=${c}`}>
+            <a key={c} className={`card cat tile-${c}`} href={`#/practice?c=${c}`}>
               <span className="cat-icon" aria-hidden>{CATEGORY_INFO[c].icon}</span>
               <b>{CATEGORY_INFO[c].name}</b>
               <span>{CATEGORY_INFO[c].blurb}</span>

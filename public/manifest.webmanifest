@@ -5,8 +5,8 @@
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fbf7ee",
-  "theme_color": "#1f3d2b",
+  "background_color": "#f4f5fb",
+  "theme_color": "#141a46",
   "categories": [
     "games",
     "education",

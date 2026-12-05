@@ -7,14 +7,14 @@
       <circle cx="545" cy="175" r="58" fill="#000"/>
     </mask>
   </defs>
-  <rect width="800" height="800" fill="#1F3D2B"/>
+  <rect width="800" height="800" fill="#141A46"/>
   <g mask="url(#bite)">
-    <circle cx="400" cy="415" r="250" fill="#C9A227"/>
-    <circle cx="400" cy="415" r="250" fill="none" stroke="#E8C95A" stroke-width="14"/>
-    <circle cx="275" cy="330" r="14" fill="#8A6D12"/>
-    <circle cx="300" cy="540" r="12" fill="#8A6D12"/>
-    <circle cx="520" cy="560" r="13" fill="#8A6D12"/>
-    <circle cx="560" cy="440" r="10" fill="#8A6D12"/>
+    <circle cx="400" cy="415" r="250" fill="#FFD23F"/>
+    <circle cx="400" cy="415" r="250" fill="none" stroke="#FFE680" stroke-width="14"/>
+    <circle cx="275" cy="330" r="14" fill="#D4A400"/>
+    <circle cx="300" cy="540" r="12" fill="#D4A400"/>
+    <circle cx="520" cy="560" r="13" fill="#D4A400"/>
+    <circle cx="560" cy="440" r="10" fill="#D4A400"/>
   </g>
-  <text x="392" y="505" font-family="Archivo Black" font-size="270" fill="#1F3D2B" text-anchor="middle">?</text>
+  <text x="392" y="505" font-family="Archivo Black" font-size="270" fill="#141A46" text-anchor="middle">?</text>
 </svg>
