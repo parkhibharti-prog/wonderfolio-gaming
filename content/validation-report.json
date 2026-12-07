@@ -1,34 +1,34 @@
 {
-  "generatedAt": "2026-12-03T06:23:17.836Z",
-  "total": 500,
+  "generatedAt": "2026-12-07T13:56:41.927Z",
+  "total": 600,
   "report": {
     "sequence": {
-      "attempted": 133,
-      "published": 100,
+      "attempted": 33,
+      "published": 20,
       "rejected": 0,
-      "duplicates": 33
+      "duplicates": 13
     },
     "quickmath": {
-      "attempted": 100,
-      "published": 100,
+      "attempted": 20,
+      "published": 20,
       "rejected": 0,
       "duplicates": 0
     },
     "symbols": {
-      "attempted": 102,
-      "published": 100,
+      "attempted": 21,
+      "published": 20,
       "rejected": 0,
-      "duplicates": 2
+      "duplicates": 1
     },
     "whoswho": {
-      "attempted": 100,
-      "published": 100,
+      "attempted": 20,
+      "published": 20,
       "rejected": 0,
       "duplicates": 0
     },
     "minigrid": {
-      "attempted": 100,
-      "published": 100,
+      "attempted": 20,
+      "published": 20,
       "rejected": 0,
       "duplicates": 0
     }
