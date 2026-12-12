@@ -332,7 +332,7 @@ def concat(parts, out, tmpdir):
     lst = os.path.join(tmpdir, 'list.txt')
     with open(lst, 'w') as f:
         for p in parts:
-            f.write(f"file '{p}'\n")
+            f.write(f"file '{os.path.abspath(p)}'\n")
     run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out])
 
 
