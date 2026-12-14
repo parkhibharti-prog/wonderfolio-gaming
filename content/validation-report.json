@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-07T13:56:41.927Z",
-  "total": 600,
+  "generatedAt": "2026-12-14T19:48:59.704Z",
+  "total": 700,
   "report": {
     "sequence": {
-      "attempted": 33,
+      "attempted": 29,
       "published": 20,
       "rejected": 0,
-      "duplicates": 13
+      "duplicates": 9
     },
     "quickmath": {
       "attempted": 20,
