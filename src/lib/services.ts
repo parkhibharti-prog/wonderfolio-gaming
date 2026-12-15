@@ -11,6 +11,8 @@ export const CONFIG = {
   adsense: (env.VITE_ADSENSE_CLIENT as string) || '',
   feedbackEmail: (env.VITE_FEEDBACK_EMAIL as string) || 'hello@wonderfolio.studio',
   premiumUrl: (env.VITE_PREMIUM_URL as string) || '',
+  bookUrl: (env.VITE_BOOK_URL as string) || 'https://wonderfoliostudio.gumroad.com/l/brain-breaks',
+  samplerUrl: (env.VITE_SAMPLER_URL as string) || 'https://wonderfoliostudio.gumroad.com/l/free-brain-breaks',
 };
 
 let analyticsOn = false;

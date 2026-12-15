@@ -170,3 +170,9 @@ select, textarea { background: var(--surface); border: 1.5px solid var(--line); 
 .cat-chip { color: #fff; border: 0; text-transform: none; }
 .chip-sequence { background: #2563eb; } .chip-quickmath { background: #c2410c; } .chip-symbols { background: #7e22ce; }
 .chip-whoswho { background: #be185d; } .chip-minigrid { background: #15803d; }
+
+/* printable book promo */
+.book-promo { display: grid; gap: 12px; border: 2px solid var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--surface) 70%); }
+.book-promo h2 { font-size: 1.35rem; }
+.book-promo p { margin: 0; }
+.book-promo .row { flex-wrap: wrap; gap: 10px; }

@@ -182,6 +182,24 @@ function GridBoard({ puzzle, locked, onSolved }: { puzzle: GridPuzzle; locked: b
 }
 
 /* ---------------- pages ---------------- */
+/* ---------------- printable book promo (Gumroad) ---------------- */
+const shopLink = (url: string, where: string) => `${url}?utm_source=app&utm_medium=${where}&utm_campaign=brain_breaks`;
+function BookPromo({ where }: { where: 'home' | 'daily_done' }) {
+  return (
+    <section className="card book-promo" aria-label="printable puzzle book">
+      <div>
+        <p className="eyebrow">{where === 'daily_done' ? 'Want more today?' : 'Take it offline'}</p>
+        <h2>{where === 'daily_done' ? '10 more puzzles, free to print' : 'Love a pencil-and-paper puzzle?'}</h2>
+        <p className="muted">Grab the free <b>10-puzzle sampler</b>, or the full <b>100 Brain Breaks</b> book: 100 brand-new puzzles, Easy to Hard, large print, with answers.</p>
+      </div>
+      <div className="row">
+        <a className="primary btn" href={shopLink(CONFIG.samplerUrl, where)} target="_blank" rel="noopener" onClick={() => track('sampler_click', { where })}>Get the free sampler</a>
+        <a className="ghost btn" href={shopLink(CONFIG.bookUrl, where)} target="_blank" rel="noopener" onClick={() => track('book_click', { where })}>The full book · $4.99</a>
+      </div>
+    </section>
+  );
+}
+
 function Home({ state }: { state: State }) {
   const today = localDay();
   const rec = state.days[today];
@@ -210,6 +228,7 @@ function Home({ state }: { state: State }) {
           <div><b>{Object.keys(state.achievements).length}/{ACHIEVEMENTS.length}</b><span>badges</span></div>
         </div>
       </section>
+      <BookPromo where="home" />
       <section>
         <h2 className="section-title">Practise any time</h2>
         <div className="cat-grid">
@@ -259,6 +278,7 @@ function Daily({ state, update, setToast }: { state: State; update: (fn: (s: Sta
       } catch { /* user cancelled */ }
     };
     return (
+      <>
       <section className="card done">
         <p className="eyebrow">Puzzle #{dayNumber(today)} complete</p>
         <h1>{total} points</h1>
@@ -272,6 +292,8 @@ function Daily({ state, update, setToast }: { state: State; update: (fn: (s: Sta
         </div>
         <p className="muted small">Next set unlocks at midnight your time. Your streak: <b>{computeStreak(state).current}</b> day{computeStreak(state).current === 1 ? '' : 's'}.</p>
       </section>
+      <BookPromo where="daily_done" />
+      </>
     );
   }
   const p = set[idx];
